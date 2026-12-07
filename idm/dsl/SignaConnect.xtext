@@ -1,0 +1,37 @@
+grammar fr.signaconnect.dsl.SignaConnect with org.eclipse.xtext.common.Terminals
+
+import "platform:/resource/signaconnect.model/model/signaconnect.ecore"
+
+Catalogue returns Catalogue:
+    {Catalogue}
+    'catalogue'
+    (langues+=LangueSignes)*
+    (categories+=Categorie)*
+    (signes+=Signe)*
+    (expressions+=Expression)*;
+
+LangueSignes returns LangueSignes:
+    'langue' name=ID 'nom' nom=STRING;
+
+Categorie returns Categorie:
+    'categorie' name=ID 'ordre' ordre=INT;
+
+Signe returns Signe:
+    'signe' name=ID 'mot' motFrancais=STRING
+    ('description' description=STRING)?
+    'langue' langue=[LangueSignes]
+    'categorie' categorie=[Categorie]
+    (ressources+=RessourceVideo)+;
+
+RessourceVideo returns RessourceVideo:
+    'video' url=STRING 'licence' licence=STRING 'statut' statut=StatutValidation;
+
+Expression returns Expression:
+    'expression' name=ID 'phrase' phraseFrancaise=STRING
+    (elements+=ElementExpression)+;
+
+ElementExpression returns ElementExpression:
+    'element' 'ordre' ordre=INT 'signe' signe=[Signe];
+
+enum StatutValidation returns StatutValidation:
+    NON_VALIDE='NON_VALIDE' | VALIDE='VALIDE';

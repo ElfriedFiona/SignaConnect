@@ -1,0 +1,66 @@
+-- @nsURI SignaConnect=http://signaconnect/1.0
+-- @nsURI AppCatalog=http://appcatalog/1.0
+module SignaConnect2App;
+create OUT : AppCatalog from IN : SignaConnect;
+
+-- Un signe est exporté s'il possède au moins une ressource vidéo (RG03).
+helper context SignaConnect!Signe def : estExporte : Boolean =
+    self.ressources->notEmpty();
+
+rule Catalogue2Catalog {
+    from
+        s : SignaConnect!Catalogue
+    to
+        t : AppCatalog!Catalog (
+            langue    <- s.langues->first().name,
+            nomLangue <- s.langues->first().nom,
+            categories <- s.categories,
+            entrees    <- s.signes->select(x | x.estExporte),
+            sequences  <- s.expressions
+        )
+}
+
+rule Categorie2Categorie {
+    from
+        s : SignaConnect!Categorie
+    to
+        t : AppCatalog!Categorie (
+            name  <- s.name,
+            ordre <- s.ordre
+        )
+}
+
+rule Signe2Entree {
+    from
+        s : SignaConnect!Signe ( s.estExporte )
+    to
+        t : AppCatalog!Entree (
+            name        <- s.name,
+            motFrancais <- s.motFrancais,
+            description <- if s.description.oclIsUndefined() then '' else s.description endif,
+            categorie   <- s.categorie,
+            videos      <- s.ressources
+        )
+}
+
+rule RessourceVideo2Video {
+    from
+        s : SignaConnect!RessourceVideo
+    to
+        t : AppCatalog!Video (
+            url     <- s.url,
+            licence <- s.licence,
+            statut  <- s.statut.toString()
+        )
+}
+
+rule Expression2Sequence {
+    from
+        s : SignaConnect!Expression
+    to
+        t : AppCatalog!Sequence (
+            name    <- s.name,
+            phrase  <- s.phraseFrancaise,
+            entrees <- s.elements->sortedBy(e | e.ordre)->collect(e | e.signe)
+        )
+}

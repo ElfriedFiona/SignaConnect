@@ -1,0 +1,51 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<signaconnect:Catalogue xmi:version="2.0" xmlns:xmi="http://www.omg.org/XMI"
+    xmlns:signaconnect="http://signaconnect/1.0">
+  <langues name="lsf" nom="Langue des signes française"/>
+  <categories name="salutations" ordre="1"/>
+  <categories name="famille" ordre="2"/>
+  <categories name="vie_quotidienne" ordre="3"/>
+  <signes name="bonjour" motFrancais="bonjour" langue="//@langues.0" categorie="//@categories.0">
+    <ressources url="bonjour.webm" licence="licence_exemple" statut="NON_VALIDE"/>
+  </signes>
+  <signes name="merci" motFrancais="merci" langue="//@langues.0" categorie="//@categories.0">
+    <ressources url="merci.webm" licence="Laura Jauvert, Lingua Libre (Wikimedia Commons)" statut="NON_VALIDE"/>
+  </signes>
+  <signes name="non_merci" motFrancais="non merci" langue="//@langues.0" categorie="//@categories.0">
+    <ressources url="non-merci.webm" licence="Laura Jauvert, Lingua Libre (Wikimedia Commons)" statut="NON_VALIDE"/>
+  </signes>
+  <signes name="maman" motFrancais="maman" langue="//@langues.0" categorie="//@categories.1">
+    <ressources url="maman.webm" licence="Wikimedia Commons" statut="NON_VALIDE"/>
+  </signes>
+  <signes name="papa" motFrancais="papa" langue="//@langues.0" categorie="//@categories.1">
+    <ressources url="papa.webm" licence="Laura Jauvert, Lingua Libre (Wikimedia Commons)" statut="NON_VALIDE"/>
+  </signes>
+  <signes name="soeur" motFrancais="sœur" langue="//@langues.0" categorie="//@categories.1">
+    <ressources url="soeur.webm" licence="Laura Jauvert, Lingua Libre (Wikimedia Commons)" statut="NON_VALIDE"/>
+  </signes>
+  <signes name="frere" motFrancais="frère" langue="//@langues.0" categorie="//@categories.1">
+    <ressources url="frere.webm" licence="Laura Jauvert, Lingua Libre (Wikimedia Commons)" statut="NON_VALIDE"/>
+  </signes>
+  <signes name="cousin" motFrancais="cousin" langue="//@langues.0" categorie="//@categories.1">
+    <ressources url="cousin.webm" licence="Laura Jauvert, Lingua Libre (Wikimedia Commons)" statut="NON_VALIDE"/>
+  </signes>
+  <signes name="famille" motFrancais="famille" langue="//@langues.0" categorie="//@categories.1">
+    <ressources url="famille.webm" licence="Laura Jauvert, Lingua Libre (Wikimedia Commons)" statut="NON_VALIDE"/>
+  </signes>
+  <signes name="maison" motFrancais="maison" langue="//@langues.0" categorie="//@categories.2">
+    <ressources url="maison.webm" licence="Wikimedia Commons" statut="NON_VALIDE"/>
+  </signes>
+  <signes name="vetement" motFrancais="vêtement" langue="//@langues.0" categorie="//@categories.2">
+    <ressources url="vetement.webm" licence="Laura Jauvert, Lingua Libre (Wikimedia Commons)" statut="NON_VALIDE"/>
+  </signes>
+  <signes name="chaussure" motFrancais="chaussure" langue="//@langues.0" categorie="//@categories.2">
+    <ressources url="chaussure.webm" licence="Elix (Wikimedia Commons)" statut="NON_VALIDE"/>
+  </signes>
+  <signes name="ma_mes" motFrancais="ma, mes" langue="//@langues.0" categorie="//@categories.2">
+    <ressources url="ma-mes.webm" licence="Laura Jauvert, Lingua Libre (Wikimedia Commons)" statut="NON_VALIDE"/>
+  </signes>
+  <expressions name="salut" phraseFrancaise="bonjour merci">
+    <elements ordre="1" signe="//@signes.0"/>
+    <elements ordre="2" signe="//@signes.1"/>
+  </expressions>
+</signaconnect:Catalogue>

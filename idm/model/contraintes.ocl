@@ -1,0 +1,29 @@
+import 'platform:/resource/signaconnect.model/model/signaconnect.ecore'
+
+package signaconnect
+
+context Catalogue
+inv signesUniques:
+    self.signes->isUnique(s | s.name)
+
+context Signe
+inv ressourceObligatoire:
+    self.ressources->notEmpty()
+
+context RessourceVideo
+inv licenceRenseignee:
+    not self.licence.oclIsUndefined() and self.licence.size() > 0
+
+context ElementExpression
+inv ordrePositif:
+    self.ordre >= 1
+
+context Expression
+inv ordresUniques:
+    self.elements->isUnique(e | e.ordre)
+
+context Expression
+inv signesExportes:
+    self.elements->forAll(e | e.signe.ressources->notEmpty())
+
+endpackage

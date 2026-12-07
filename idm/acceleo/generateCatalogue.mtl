@@ -1,0 +1,51 @@
+[comment encoding = UTF-8 /]
+[module generateCatalogue('http://appcatalog/1.0')]
+
+[template public generateCatalogue(c : Catalog)]
+[comment @main /]
+[file ('catalogue.generated.js', false, 'UTF-8')]
+// Fichier généré par generateCatalogue.mtl à partir de catalogue_app.xmi.
+// Ne pas modifier à la main, sauf dans la zone protégée située en fin de fichier.
+
+export const LANGUE = { code: "[c.langue/]", nom: "[c.nomLangue/]" };
+
+export const CATEGORIES = {
+[for (k : Categorie | c.categories) separator(',\n')]  "[k.name/]": { name: "[k.name/]", ordre: [k.ordre/] }[/for]
+};
+
+export const ENTREES = {
+[for (e : Entree | c.entrees) separator(',\n')][entree(e)/][/for]
+};
+
+export const SEQUENCES = {
+[for (s : Sequence | c.sequences) separator(',\n')]  "[s.name/]": { name: "[s.name/]", phrase: "[s.phrase/]", entrees: { [for (e : Entree | s.entrees) separator(', ')]"p[s.entrees->indexOf(e)/]": "[e.name/]"[/for] } }[/for]
+};
+
+[protected ('fonctionsManuelles')]
+export function normaliser(texte) {
+  return texte.normalize('NFD').replace(/\p{Diacritic}/gu, '').toLowerCase().trim();
+}
+
+export function rechercher(mot) {
+  const cle = normaliser(mot);
+  if (cle === '') {
+    return Array.of();
+  }
+  return Object.values(ENTREES).filter(function (entree) {
+    return normaliser(entree.motFrancais).includes(cle);
+  });
+}
+[/protected]
+[/file]
+[/template]
+
+[template private entree(e : Entree)]
+  "[e.name/]": {
+    name: "[e.name/]",
+    motFrancais: "[e.motFrancais/]",
+    description: "[e.description/]",
+    categorie: "[e.categorie.name/]",
+    videos: {
+[for (v : Video | e.videos) separator(',\n')]      "v[e.videos->indexOf(v)/]": { url: "[v.url/]", licence: "[v.licence/]", statut: "[v.statut/]" }[/for]
+    }
+  }[/template]

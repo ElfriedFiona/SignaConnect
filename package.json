@@ -1,0 +1,37 @@
+{
+  "name": "signaconnect",
+  "private": true,
+  "version": "1.0.0",
+  "type": "module",
+  "description": "Application web d'apprentissage de la langue des signes française (LSF)",
+  "scripts": {
+    "dev": "vite",
+    "build": "vite build",
+    "preview": "vite preview",
+    "test": "vitest run",
+    "lint": "eslint src scripts",
+    "format": "prettier --write src scripts",
+    "check:catalogue": "node --check src/data/catalogue.generated.js",
+    "check:videos": "node scripts/verifier-videos.mjs",
+    "verifier": "npm run check:catalogue && npm run check:videos && npm test && npm run build"
+  },
+  "dependencies": {
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1",
+    "react-router-dom": "^7.18.7"
+  },
+  "devDependencies": {
+    "@eslint/js": "^10.0.1",
+    "@testing-library/jest-dom": "^8.0.0",
+    "@testing-library/react": "^16.3.3",
+    "@testing-library/user-event": "^14.6.14",
+    "@vitejs/plugin-react": "^6.3.1",
+    "eslint": "^10.16.0",
+    "eslint-plugin-react-hooks": "^7.1.1",
+    "globals": "^17.15.0",
+    "jsdom": "^31.0.1",
+    "prettier": "^3.10.2",
+    "vite": "^8.4.1",
+    "vitest": "^5.1.2"
+  }
+}
