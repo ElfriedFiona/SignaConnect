@@ -8,11 +8,11 @@ const racine = join(dirname(fileURLToPath(import.meta.url)), '..');
 const manquantes = [];
 let total = 0;
 
-for (const entree of Object.values(ENTREES)) {
-  for (const video of Object.values(entree.videos)) {
+for (const entree of ENTREES) {
+  for (const video of entree.videos) {
     total += 1;
     if (!existsSync(join(racine, 'public', 'videos', video.url))) {
-      manquantes.push(`${entree.name} : ${video.url}`);
+      manquantes.push(`${entree.id} : ${video.url}`);
     }
   }
 }

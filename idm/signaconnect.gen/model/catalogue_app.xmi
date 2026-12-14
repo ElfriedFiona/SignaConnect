@@ -1,0 +1,46 @@
+<?xml version="1.0" encoding="ISO-8859-1"?>
+<app:Catalog xmi:version="2.0" xmlns:xmi="http://www.omg.org/XMI" xmlns:app="http://signaconnect/app/1.0" langue="lsf">
+  <categories nom="salutations" ordre="1"/>
+  <categories nom="famille" ordre="2"/>
+  <categories nom="vie_quotidienne" ordre="3"/>
+  <entrees id="bonjour" motFrancais="bonjour" categorie="//@categories.0">
+    <videos url="bonjour.webm" licence="licence_exemple" statut="NON_VALIDE"/>
+  </entrees>
+  <entrees id="merci" motFrancais="merci" categorie="//@categories.0">
+    <videos url="merci.webm" licence="Laura Jauvert, Lingua Libre (Wikimedia Commons)" statut="NON_VALIDE"/>
+  </entrees>
+  <entrees id="non_merci" motFrancais="non merci" categorie="//@categories.0">
+    <videos url="non-merci.webm" licence="Laura Jauvert, Lingua Libre (Wikimedia Commons)" statut="NON_VALIDE"/>
+  </entrees>
+  <entrees id="maman" motFrancais="maman" categorie="//@categories.1">
+    <videos url="maman.webm" licence="Wikimedia Commons" statut="NON_VALIDE"/>
+  </entrees>
+  <entrees id="papa" motFrancais="papa" categorie="//@categories.1">
+    <videos url="papa.webm" licence="Laura Jauvert, Lingua Libre (Wikimedia Commons)" statut="NON_VALIDE"/>
+  </entrees>
+  <entrees id="soeur" motFrancais="s&#x153;ur" categorie="//@categories.1">
+    <videos url="soeur.webm" licence="Laura Jauvert, Lingua Libre (Wikimedia Commons)" statut="NON_VALIDE"/>
+  </entrees>
+  <entrees id="frere" motFrancais="frère" categorie="//@categories.1">
+    <videos url="frere.webm" licence="Laura Jauvert, Lingua Libre (Wikimedia Commons)" statut="NON_VALIDE"/>
+  </entrees>
+  <entrees id="cousin" motFrancais="cousin" categorie="//@categories.1">
+    <videos url="cousin.webm" licence="Laura Jauvert, Lingua Libre (Wikimedia Commons)" statut="NON_VALIDE"/>
+  </entrees>
+  <entrees id="famille" motFrancais="famille" categorie="//@categories.1">
+    <videos url="famille.webm" licence="Laura Jauvert, Lingua Libre (Wikimedia Commons)" statut="NON_VALIDE"/>
+  </entrees>
+  <entrees id="maison" motFrancais="maison" categorie="//@categories.2">
+    <videos url="maison.webm" licence="Wikimedia Commons" statut="NON_VALIDE"/>
+  </entrees>
+  <entrees id="vetement" motFrancais="vêtement" categorie="//@categories.2">
+    <videos url="vetement.webm" licence="Laura Jauvert, Lingua Libre (Wikimedia Commons)" statut="NON_VALIDE"/>
+  </entrees>
+  <entrees id="chaussure" motFrancais="chaussure" categorie="//@categories.2">
+    <videos url="chaussure.webm" licence="Elix (Wikimedia Commons)" statut="NON_VALIDE"/>
+  </entrees>
+  <entrees id="ma_mes" motFrancais="ma, mes" categorie="//@categories.2">
+    <videos url="ma-mes.webm" licence="Laura Jauvert, Lingua Libre (Wikimedia Commons)" statut="NON_VALIDE"/>
+  </entrees>
+  <sequences id="salut" phrase="bonjour merci" entrees="//@entrees.0 //@entrees.1"/>
+</app:Catalog>

@@ -28,6 +28,7 @@ describe('CatalogueService', () => {
       'cousin',
       'famille'
     ]);
+    expect(catalogue.getSignesParCategorie('vie_quotidienne')).toHaveLength(4);
   });
 
   it('renvoie null pour un signe ou une expression inconnus', () => {
@@ -56,6 +57,10 @@ describe('CatalogueService', () => {
 describe('RechercheService (F-02)', () => {
   it('ignore la casse', () => {
     expect(rechercher('BONJOUR').map((s) => s.nom)).toEqual(['bonjour']);
+  });
+
+  it('trouve « sœur » en tapant soeur (ligature œ)', () => {
+    expect(rechercher('soeur').map((s) => s.nom)).toEqual(['soeur']);
   });
 
   it('ignore les accents', () => {

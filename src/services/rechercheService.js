@@ -1,5 +1,5 @@
-// La normalisation et le filtrage sont écrits dans la zone protégée du fichier généré :
-// on s'appuie dessus, sans les recopier.
+// La normalisation et le filtrage sont écrits dans le gabarit Acceleo, donc produits dans
+// le fichier généré : on s'appuie dessus, sans les recopier.
 import { rechercher as rechercherDansCatalogue } from '../data/catalogue.generated.js';
 import { adapterSigne } from './catalogueService.js';
 

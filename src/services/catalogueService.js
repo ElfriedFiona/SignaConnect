@@ -1,38 +1,40 @@
 // Seul point d'accès aux données du catalogue (règle d'architecture : les pages
 // n'importent jamais catalogue.generated.js directement).
+// Ce fichier lit le format produit par la chaîne IDM : tableaux, champs `id` et
+// `categorieNom`, LANGUE = 'lsf'.
 import { LANGUE, CATEGORIES, ENTREES, SEQUENCES } from '../data/catalogue.generated.js';
+
+const NOMS_LANGUES = { lsf: 'Langue des signes française' };
 
 /** Transforme une entrée du fichier généré en objet Signe pratique à afficher. */
 export function adapterSigne(entree) {
-  const videos = Object.values(entree.videos);
   return {
-    nom: entree.name,
+    nom: entree.id,
     motFrancais: entree.motFrancais,
     description: entree.description,
-    categorie: entree.categorie,
-    videos,
+    categorie: entree.categorieNom,
+    videos: entree.videos,
     // RG06 : tant qu'une vidéo n'est pas validée, le signe porte la mention « non validé »
-    nonValide: videos.some((v) => v.statut !== 'VALIDE')
+    nonValide: entree.videos.some((v) => v.statut !== 'VALIDE')
   };
 }
 
-/** Libellé affichable d'un identifiant de catégorie (vie_quotidienne → vie quotidienne). */
+/** Libellé lisible d'un nom de catégorie : vie_quotidienne devient « Vie quotidienne ». */
 export function libelle(nom) {
-  return String(nom).replaceAll('_', ' ');
+  const texte = String(nom ?? '').replace(/_/g, ' ').trim();
+  return texte.charAt(0).toUpperCase() + texte.slice(1);
 }
 
 export function getLangue() {
-  return { code: LANGUE.code, nom: LANGUE.nom };
+  return { code: LANGUE, nom: NOMS_LANGUES[LANGUE] ?? LANGUE };
 }
 
 export function getCategories() {
-  return Object.values(CATEGORIES)
-    .map((c) => ({ nom: c.name, ordre: c.ordre }))
-    .sort((a, b) => a.ordre - b.ordre);
+  return CATEGORIES.map((c) => ({ nom: c.nom, ordre: c.ordre })).sort((a, b) => a.ordre - b.ordre);
 }
 
 export function getSignes() {
-  return Object.values(ENTREES).map(adapterSigne);
+  return ENTREES.map(adapterSigne);
 }
 
 export function getSignesParCategorie(categorie) {
@@ -40,23 +42,21 @@ export function getSignesParCategorie(categorie) {
 }
 
 export function getSigne(nom) {
-  const entree = ENTREES[nom];
+  const entree = ENTREES.find((e) => e.id === nom);
   return entree ? adapterSigne(entree) : null;
 }
 
 function adapterExpression(sequence) {
-  const signes = Object.values(sequence.entrees)
-    .map((nom) => getSigne(nom))
-    .filter(Boolean);
-  return { nom: sequence.name, phrase: sequence.phrase, signes };
+  const signes = sequence.entrees.map((nom) => getSigne(nom)).filter(Boolean);
+  return { nom: sequence.id, phrase: sequence.phrase, signes };
 }
 
 export function getExpressions() {
-  return Object.values(SEQUENCES).map(adapterExpression);
+  return SEQUENCES.map(adapterExpression);
 }
 
 export function getExpression(nom) {
-  const sequence = SEQUENCES[nom];
+  const sequence = SEQUENCES.find((s) => s.id === nom);
   return sequence ? adapterExpression(sequence) : null;
 }
 
@@ -65,5 +65,5 @@ export function getExpressionsContenant(nomSigne) {
 }
 
 export function catalogueVide() {
-  return Object.keys(ENTREES).length === 0;
+  return ENTREES.length === 0;
 }

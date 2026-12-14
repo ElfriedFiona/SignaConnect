@@ -140,12 +140,18 @@ describe('Favoris (F-09)', () => {
 });
 
 describe('Quiz (F-10)', () => {
-  it("propose le quiz pour les catégories d'au moins quatre signes", () => {
+  it("propose les catégories d'au moins quatre signes et désactive les autres", () => {
     afficher('/quiz');
-    expect(screen.queryByText(/le quiz n'est pas encore disponible/i)).not.toBeInTheDocument();
-    expect(screen.getByRole('button', { name: /famille/i })).toBeEnabled();
-    expect(screen.getByRole('button', { name: /vie quotidienne/i })).toBeEnabled();
-    expect(screen.getByRole('button', { name: /salutations/i })).toBeDisabled();
+    expect(screen.getByRole('button', { name: /famille.*commencer/i })).toBeEnabled();
+    expect(screen.getByRole('button', { name: /salutations.*moins de 4 signes/i })).toBeDisabled();
+  });
+
+  it('lance un quiz de cinq questions avec quatre propositions', async () => {
+    const user = userEvent.setup();
+    afficher('/quiz');
+    await user.click(screen.getByRole('button', { name: /famille.*commencer/i }));
+    expect(screen.getByText(/question 1 sur 5/i)).toBeInTheDocument();
+    expect(screen.getAllByRole('button', { pressed: false })).toHaveLength(4);
   });
 });
 

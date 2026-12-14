@@ -1,154 +1,149 @@
-// Fichier généré par generateCatalogue.mtl à partir de catalogue_app.xmi.
-// Ne pas modifier à la main, sauf dans la zone protégée située en fin de fichier.
 
-export const LANGUE = { code: 'lsf', nom: 'Langue des signes française' };
+// Fichier généré par Acceleo à partir du modèle AppCatalog.
 
-export const CATEGORIES = {
-  salutations: { name: 'salutations', ordre: 1 },
-  famille: { name: 'famille', ordre: 2 },
-  vie_quotidienne: { name: 'vie_quotidienne', ordre: 3 }
-};
+export const LANGUE = 'lsf';
 
-export const ENTREES = {
-  bonjour: {
-    name: 'bonjour',
+export const CATEGORIES = [
+  { nom: 'salutations', ordre: 1 }
+,  { nom: 'famille', ordre: 2 }
+,  { nom: 'vie_quotidienne', ordre: 3 }
+];
+
+export const ENTREES = [
+  {
+    id: 'bonjour',
     motFrancais: 'bonjour',
     description: '',
-    categorie: 'salutations',
-    videos: {
-      v1: { url: 'bonjour.webm', licence: 'licence_exemple', statut: 'NON_VALIDE' }
-    }
-  },
-  merci: {
-    name: 'merci',
+    categorieNom: 'salutations',
+    videos: [
+      { url: 'bonjour.webm', licence: 'licence_exemple', statut: 'NON_VALIDE' }
+    ]
+  }
+,  {
+    id: 'merci',
     motFrancais: 'merci',
     description: '',
-    categorie: 'salutations',
-    videos: {
-      v1: { url: 'merci.webm', licence: 'Laura Jauvert, Lingua Libre (Wikimedia Commons)', statut: 'NON_VALIDE' }
-    }
-  },
-  non_merci: {
-    name: 'non_merci',
+    categorieNom: 'salutations',
+    videos: [
+      { url: 'merci.webm', licence: 'Laura Jauvert, Lingua Libre (Wikimedia Commons)', statut: 'NON_VALIDE' }
+    ]
+  }
+,  {
+    id: 'non_merci',
     motFrancais: 'non merci',
     description: '',
-    categorie: 'salutations',
-    videos: {
-      v1: { url: 'non-merci.webm', licence: 'Laura Jauvert, Lingua Libre (Wikimedia Commons)', statut: 'NON_VALIDE' }
-    }
-  },
-  maman: {
-    name: 'maman',
+    categorieNom: 'salutations',
+    videos: [
+      { url: 'non-merci.webm', licence: 'Laura Jauvert, Lingua Libre (Wikimedia Commons)', statut: 'NON_VALIDE' }
+    ]
+  }
+,  {
+    id: 'maman',
     motFrancais: 'maman',
     description: '',
-    categorie: 'famille',
-    videos: {
-      v1: { url: 'maman.webm', licence: 'Wikimedia Commons', statut: 'NON_VALIDE' }
-    }
-  },
-  papa: {
-    name: 'papa',
+    categorieNom: 'famille',
+    videos: [
+      { url: 'maman.webm', licence: 'Wikimedia Commons', statut: 'NON_VALIDE' }
+    ]
+  }
+,  {
+    id: 'papa',
     motFrancais: 'papa',
     description: '',
-    categorie: 'famille',
-    videos: {
-      v1: { url: 'papa.webm', licence: 'Laura Jauvert, Lingua Libre (Wikimedia Commons)', statut: 'NON_VALIDE' }
-    }
-  },
-  soeur: {
-    name: 'soeur',
+    categorieNom: 'famille',
+    videos: [
+      { url: 'papa.webm', licence: 'Laura Jauvert, Lingua Libre (Wikimedia Commons)', statut: 'NON_VALIDE' }
+    ]
+  }
+,  {
+    id: 'soeur',
     motFrancais: 'sœur',
     description: '',
-    categorie: 'famille',
-    videos: {
-      v1: { url: 'soeur.webm', licence: 'Laura Jauvert, Lingua Libre (Wikimedia Commons)', statut: 'NON_VALIDE' }
-    }
-  },
-  frere: {
-    name: 'frere',
+    categorieNom: 'famille',
+    videos: [
+      { url: 'soeur.webm', licence: 'Laura Jauvert, Lingua Libre (Wikimedia Commons)', statut: 'NON_VALIDE' }
+    ]
+  }
+,  {
+    id: 'frere',
     motFrancais: 'frère',
     description: '',
-    categorie: 'famille',
-    videos: {
-      v1: { url: 'frere.webm', licence: 'Laura Jauvert, Lingua Libre (Wikimedia Commons)', statut: 'NON_VALIDE' }
-    }
-  },
-  cousin: {
-    name: 'cousin',
+    categorieNom: 'famille',
+    videos: [
+      { url: 'frere.webm', licence: 'Laura Jauvert, Lingua Libre (Wikimedia Commons)', statut: 'NON_VALIDE' }
+    ]
+  }
+,  {
+    id: 'cousin',
     motFrancais: 'cousin',
     description: '',
-    categorie: 'famille',
-    videos: {
-      v1: { url: 'cousin.webm', licence: 'Laura Jauvert, Lingua Libre (Wikimedia Commons)', statut: 'NON_VALIDE' }
-    }
-  },
-  famille: {
-    name: 'famille',
+    categorieNom: 'famille',
+    videos: [
+      { url: 'cousin.webm', licence: 'Laura Jauvert, Lingua Libre (Wikimedia Commons)', statut: 'NON_VALIDE' }
+    ]
+  }
+,  {
+    id: 'famille',
     motFrancais: 'famille',
     description: '',
-    categorie: 'famille',
-    videos: {
-      v1: { url: 'famille.webm', licence: 'Laura Jauvert, Lingua Libre (Wikimedia Commons)', statut: 'NON_VALIDE' }
-    }
-  },
-  maison: {
-    name: 'maison',
+    categorieNom: 'famille',
+    videos: [
+      { url: 'famille.webm', licence: 'Laura Jauvert, Lingua Libre (Wikimedia Commons)', statut: 'NON_VALIDE' }
+    ]
+  }
+,  {
+    id: 'maison',
     motFrancais: 'maison',
     description: '',
-    categorie: 'vie_quotidienne',
-    videos: {
-      v1: { url: 'maison.webm', licence: 'Wikimedia Commons', statut: 'NON_VALIDE' }
-    }
-  },
-  vetement: {
-    name: 'vetement',
+    categorieNom: 'vie_quotidienne',
+    videos: [
+      { url: 'maison.webm', licence: 'Wikimedia Commons', statut: 'NON_VALIDE' }
+    ]
+  }
+,  {
+    id: 'vetement',
     motFrancais: 'vêtement',
     description: '',
-    categorie: 'vie_quotidienne',
-    videos: {
-      v1: { url: 'vetement.webm', licence: 'Laura Jauvert, Lingua Libre (Wikimedia Commons)', statut: 'NON_VALIDE' }
-    }
-  },
-  chaussure: {
-    name: 'chaussure',
+    categorieNom: 'vie_quotidienne',
+    videos: [
+      { url: 'vetement.webm', licence: 'Laura Jauvert, Lingua Libre (Wikimedia Commons)', statut: 'NON_VALIDE' }
+    ]
+  }
+,  {
+    id: 'chaussure',
     motFrancais: 'chaussure',
     description: '',
-    categorie: 'vie_quotidienne',
-    videos: {
-      v1: { url: 'chaussure.webm', licence: 'Elix (Wikimedia Commons)', statut: 'NON_VALIDE' }
-    }
-  },
-  ma_mes: {
-    name: 'ma_mes',
+    categorieNom: 'vie_quotidienne',
+    videos: [
+      { url: 'chaussure.webm', licence: 'Elix (Wikimedia Commons)', statut: 'NON_VALIDE' }
+    ]
+  }
+,  {
+    id: 'ma_mes',
     motFrancais: 'ma, mes',
     description: '',
-    categorie: 'vie_quotidienne',
-    videos: {
-      v1: { url: 'ma-mes.webm', licence: 'Laura Jauvert, Lingua Libre (Wikimedia Commons)', statut: 'NON_VALIDE' }
-    }
+    categorieNom: 'vie_quotidienne',
+    videos: [
+      { url: 'ma-mes.webm', licence: 'Laura Jauvert, Lingua Libre (Wikimedia Commons)', statut: 'NON_VALIDE' }
+    ]
   }
-};
+];
 
-export const SEQUENCES = {
-  salut: { name: 'salut', phrase: 'bonjour merci', entrees: { p1: 'bonjour', p2: 'merci' } }
-};
+export const SEQUENCES = [
+  {
+    id: 'salut',
+    phrase: 'bonjour merci',
+    entrees: ['bonjour','merci']
+  }
+];
 
-// Start of user code fonctionsManuelles
-export function normaliser(texte) {
-  return texte
-    .normalize('NFD')
-    .replace(/\p{Diacritic}/gu, '')
-    .toLowerCase()
-    .trim();
-}
+
+// Zone protégée : ce code est conservé à chaque génération.
 
 export function rechercher(mot) {
-  const cle = normaliser(mot);
-  if (cle === '') {
-    return Array.of();
-  }
-  return Object.values(ENTREES).filter(function (entree) {
-    return normaliser(entree.motFrancais).includes(cle);
-  });
+  const cle = (texte) => texte.normalize('NFD').replace(/\p{M}/gu, '').replace(/\u0153/g, 'oe').replace(/\u00e6/g, 'ae').toLowerCase().trim();
+  return ENTREES.filter((e) => cle(e.motFrancais).includes(cle(mot)));
 }
-// End of user code
+
+
+
